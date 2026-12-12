@@ -1,0 +1,12 @@
+Dependencies for Project 'Lab 12', Target 'Target_1': (DO NOT MODIFY !)
+CompilerVersion: 5060960::V5.06 update 7 (build 960)::.\ARMCC
+F (.\gpio.h)(0x6AF6340A)()
+F (.\gpio_portf.h)(0x6AE3F618)()
+F (.\nvic.h)(0x6AE3F35E)()
+F (.\sysctl.h)(0x6AE3F324)()
+F (.\main.c)(0x6AFF761F)(--c99 --gnu -c --cpu Cortex-M4 -D__EVAL -g -O0 --apcs=interwork --split_sections-IC:\Keil_v5\ARM\Packs\Keil\TM4C_DFP\1.1.0\Device\Include\TM4C123-D__UVISION_VERSION="543" -DTM4C123GH6PM-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
+I (sysctl.h)(0x6AE3F324)
+I (gpio_portf.h)(0x6AE3F618)
+I (gpio.h)(0x6AF6340A)
+I (nvic.h)(0x6AE3F35E)
+F (.\startup_TM4C123.s)(0x6AE40FF2)(--cpu Cortex-M4 --pd "__EVAL SETA 1" -g --apcs=interwork -IC:\Keil_v5\ARM\Packs\Keil\TM4C_DFP\1.1.0\Device\Include\TM4C123--pd "__UVISION_VERSION SETA 543" --pd "TM4C123GH6PM SETA 1"--list .\listings\startup_tm4c123.lst --xref -o .\objects\startup_tm4c123.o --depend .\objects\startup_tm4c123.d)

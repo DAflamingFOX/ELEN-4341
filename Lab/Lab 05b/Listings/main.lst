@@ -1,0 +1,120 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000                 THUMB
+    2 00000000                 AREA             DATA, ALIGN=2
+    3 00000000 00 00 00 
+              00       var1    SPACE            4
+    4 00000004         
+    5 00000004                 AREA             |.text|, CODE, READONLY, ALIGN=
+2
+    6 00000000                 EXPORT           __main
+    7 00000000         __main
+    8 00000000         
+    9 00000000 F04F 0001       MOV              R0, #1      ; M
+   10 00000004 F04F 0155       MOV              R1, #85     ; c
+   11 00000008         
+   12 00000008         loop
+   13 00000008 F1A1 0101       SUB              R1, #1
+   14 0000000C 2900            CMP              R1, #0
+   15 0000000E D009            BEQ              loop_end
+   16 00000010 F000 F801       BL               rnd
+   17 00000014 E7F8            B                loop
+   18 00000016         
+   19 00000016         rnd
+   20 00000016 4A05            LDR              R2, =1554625 ; a
+   21 00000018 4B05            LDR              R3, =1012803423 ; b
+   22 0000001A         
+   23 0000001A FB00 F002       MUL              R0, R2
+   24 0000001E EBA0 0003       SUB              R0, R3
+   25 00000022         
+   26 00000022 4770            BX               LR
+   27 00000024         
+   28 00000024         loop_end
+   29 00000024         ; Store final M into var1
+   30 00000024 4903            LDR              R1, =var1
+   31 00000026 6008            STR              R0, [R1]
+   32 00000028 BF00            NOP
+   33 0000002A                 END
+              00 00 0017B8C1 
+              3C5E275F 
+              00000000 
+Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M4 --apcs=interw
+ork --depend=.\objects\main.d -o.\objects\main.o -IC:\Keil_v5\ARM\Packs\Keil\TM
+4C_DFP\1.1.0\Device\Include\TM4C123 --predefine="__EVAL SETA 1" --predefine="__
+UVISION_VERSION SETA 543" --predefine="TM4C123GH6PM SETA 1" --list=.\listings\m
+ain.lst main.s
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+DATA 00000000
+
+Symbol: DATA
+   Definitions
+      At line 2 in file main.s
+   Uses
+      None
+Comment: DATA unused
+var1 00000000
+
+Symbol: var1
+   Definitions
+      At line 3 in file main.s
+   Uses
+      At line 30 in file main.s
+Comment: var1 used once
+2 symbols
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+.text 00000000
+
+Symbol: .text
+   Definitions
+      At line 5 in file main.s
+   Uses
+      None
+Comment: .text unused
+__main 00000000
+
+Symbol: __main
+   Definitions
+      At line 7 in file main.s
+   Uses
+      At line 6 in file main.s
+Comment: __main used once
+loop 00000008
+
+Symbol: loop
+   Definitions
+      At line 12 in file main.s
+   Uses
+      At line 17 in file main.s
+Comment: loop used once
+loop_end 00000024
+
+Symbol: loop_end
+   Definitions
+      At line 28 in file main.s
+   Uses
+      At line 15 in file main.s
+Comment: loop_end used once
+rnd 00000016
+
+Symbol: rnd
+   Definitions
+      At line 19 in file main.s
+   Uses
+      At line 16 in file main.s
+Comment: rnd used once
+5 symbols
+342 symbols in table

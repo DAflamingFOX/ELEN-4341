@@ -1,0 +1,87 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000                 AREA             DelayRoutine, CODE, READONLY
+    2 00000000                 THUMB
+    3 00000000         
+    4 00000000                 EXPORT           delay_ms
+    5 00000000         
+    6 00000000         delay_ms
+    7 00000000 B502            PUSH             {R1, LR}
+    8 00000002         
+    9 00000002         ; If ms == 0 exit now
+   10 00000002 2800            CMP              R0, #0
+   11 00000004 D005            BEQ              delay_exit
+   12 00000006         
+   13 00000006         delay_loop
+   14 00000006 F44F 617A       LDR              R1, =4000
+   15 0000000A         
+   16 0000000A         wait_1ms
+   17 0000000A 1E49            SUBS             R1, R1, #1
+   18 0000000C D1FD            BNE              wait_1ms
+   19 0000000E         
+   20 0000000E 1E40            SUBS             R0, R0, #1  ; Decrement the ms 
+                                                            count.
+   21 00000010 D1F9            BNE              delay_loop
+   22 00000012         
+   23 00000012         delay_exit
+   24 00000012 BD02            POP              {R1, PC}
+   25 00000014         
+   26 00000014         
+   27 00000014                 END
+Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M4 --apcs=interw
+ork --depend=.\objects\delay_ms.d -o.\objects\delay_ms.o -IC:\Keil_v5\ARM\Packs
+\Keil\TM4C_DFP\1.1.0\Device\Include\TM4C123 --predefine="__EVAL SETA 1" --prede
+fine="__UVISION_VERSION SETA 543" --predefine="TM4C123GH6PM SETA 1" --list=.\li
+stings\delay_ms.lst delay_ms.s
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+DelayRoutine 00000000
+
+Symbol: DelayRoutine
+   Definitions
+      At line 1 in file delay_ms.s
+   Uses
+      None
+Comment: DelayRoutine unused
+delay_exit 00000012
+
+Symbol: delay_exit
+   Definitions
+      At line 23 in file delay_ms.s
+   Uses
+      At line 11 in file delay_ms.s
+Comment: delay_exit used once
+delay_loop 00000006
+
+Symbol: delay_loop
+   Definitions
+      At line 13 in file delay_ms.s
+   Uses
+      At line 21 in file delay_ms.s
+Comment: delay_loop used once
+delay_ms 00000000
+
+Symbol: delay_ms
+   Definitions
+      At line 6 in file delay_ms.s
+   Uses
+      At line 4 in file delay_ms.s
+Comment: delay_ms used once
+wait_1ms 0000000A
+
+Symbol: wait_1ms
+   Definitions
+      At line 16 in file delay_ms.s
+   Uses
+      At line 18 in file delay_ms.s
+Comment: wait_1ms used once
+5 symbols
+338 symbols in table

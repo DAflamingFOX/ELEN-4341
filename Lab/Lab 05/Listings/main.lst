@@ -1,0 +1,135 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000                 THUMB
+    2 00000000                 AREA             DATA, ALIGN=2
+    3 00000000         ; Define variables here
+    4 00000000 00 00 00 
+              00       var1    SPACE            4
+    5 00000004         
+    6 00000004                 AREA             |.text|, CODE, READONLY, ALIGN=
+2
+    7 00000000                 EXPORT           __main
+    8 00000000         ; Define memory stored constants here
+    9 00000000 5D23E001 
+                       const1  DCD              0x5D23E001
+   10 00000004 9FAB1234 
+                       const2  DCD              0x9FAB1234
+   11 00000008         
+   12 00000008         __main
+   13 00000008         
+   14 00000008         ; Load const1 and const2 into R1 and R2 respectively
+   15 00000008 4805            LDR              R0, =const1
+   16 0000000A 6801            LDR              R1, [R0]
+   17 0000000C         
+   18 0000000C 4805            LDR              R0, =const2
+   19 0000000E 6802            LDR              R2, [R0]
+   20 00000010         
+   21 00000010         ; Compare and branch
+   22 00000010 4291            CMP              R1, R2
+   23 00000012 D801            BHI              const1_gt   ; If const1 greater
+                                                             go here.
+   24 00000014 4610            MOV              R0, R2      ; Else const2 small
+                                                            er do this.
+   25 00000016 E000            B                store_result ; Endif store resu
+                                                            lt
+   26 00000018         
+   27 00000018         const1_gt
+   28 00000018 4608            MOV              R0, R1
+   29 0000001A         store_result
+   30 0000001A 4B03            LDR              R3, =var1
+   31 0000001C 6018            STR              R0, [R3]
+   32 0000001E         
+   33 0000001E BF00            NOP
+   34 00000020         
+   35 00000020                 END
+              00000000 
+              00000000 
+              00000000 
+Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M4 --apcs=interw
+ork --depend=.\objects\main.d -o.\objects\main.o -IC:\Keil_v5\ARM\Packs\Keil\TM
+4C_DFP\1.1.0\Device\Include\TM4C123 --predefine="__EVAL SETA 1" --predefine="__
+UVISION_VERSION SETA 543" --predefine="TM4C123GH6PM SETA 1" --list=.\listings\m
+ain.lst main.s
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+DATA 00000000
+
+Symbol: DATA
+   Definitions
+      At line 2 in file main.s
+   Uses
+      None
+Comment: DATA unused
+var1 00000000
+
+Symbol: var1
+   Definitions
+      At line 4 in file main.s
+   Uses
+      At line 30 in file main.s
+Comment: var1 used once
+2 symbols
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+.text 00000000
+
+Symbol: .text
+   Definitions
+      At line 6 in file main.s
+   Uses
+      None
+Comment: .text unused
+__main 00000008
+
+Symbol: __main
+   Definitions
+      At line 12 in file main.s
+   Uses
+      At line 7 in file main.s
+Comment: __main used once
+const1 00000000
+
+Symbol: const1
+   Definitions
+      At line 9 in file main.s
+   Uses
+      At line 15 in file main.s
+Comment: const1 used once
+const1_gt 00000018
+
+Symbol: const1_gt
+   Definitions
+      At line 27 in file main.s
+   Uses
+      At line 23 in file main.s
+Comment: const1_gt used once
+const2 00000004
+
+Symbol: const2
+   Definitions
+      At line 10 in file main.s
+   Uses
+      At line 18 in file main.s
+Comment: const2 used once
+store_result 0000001A
+
+Symbol: store_result
+   Definitions
+      At line 29 in file main.s
+   Uses
+      At line 25 in file main.s
+Comment: store_result used once
+6 symbols
+343 symbols in table

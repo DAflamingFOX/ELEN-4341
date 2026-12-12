@@ -1,0 +1,160 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000         ; Define non-memory constants here
+    2 00000000 000012CC 
+                       const1  EQU              0x12CC
+    3 00000000         
+    4 00000000                 THUMB
+    5 00000000                 AREA             DATA, ALIGN=2
+    6 00000000         ; Define variables here
+    7 00000000 00 00 00 
+              00       var1    SPACE            4
+    8 00000004         
+    9 00000004                 AREA             |.text|, CODE, READONLY, ALIGN=
+2
+   10 00000000                 EXPORT           __main
+   11 00000000         ; Define memory stored constants here
+   12 00000000 0000FA35 
+                       const2  DCD              0xFA35
+   13 00000004 1234ABCD 
+                       const3  DCD              0x1234ABCD
+   14 00000008 421EA056 
+                       const4  DCD              0x421EA056
+   15 0000000C         
+   16 0000000C         __main
+   17 0000000C         
+   18 0000000C         ; Load const1 into R1
+   19 0000000C F241 21CC       LDR              R1, =const1
+   20 00000010         
+   21 00000010         ; Load const2 into R2
+   22 00000010 4C07            LDR              R4, =const2
+   23 00000012 6822            LDR              R2, [R4]
+   24 00000014         
+   25 00000014         ; Load const3 into R3
+   26 00000014 4C07            LDR              R4, =const3
+   27 00000016 6823            LDR              R3, [R4]
+   28 00000018         
+   29 00000018         ; Load const4 into R6
+   30 00000018 4C07            LDR              R4, =const4
+   31 0000001A 6826            LDR              R6, [R4]
+   32 0000001C         
+   33 0000001C         ; R8 = const1 + const2 - const3
+   34 0000001C EB01 0502       ADD              R5, R1, R2
+   35 00000020 EBA5 0703       SUB              R7, R5, R3
+   36 00000024         
+   37 00000024         ; Part B - subtract const4 from final from part A
+   38 00000024 EBA7 0806       SUB              R8, R7, R6
+   39 00000028         
+   40 00000028         ; Store R8 into var1
+   41 00000028 4C04            LDR              R4, =var1
+   42 0000002A F8C4 8000       STR              R8, [R4]
+   43 0000002E         
+   44 0000002E         
+   45 0000002E BF00            NOP
+   46 00000030         
+   47 00000030                 END
+              00000000 
+              00000000 
+              00000000 
+              00000000 
+Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M4 --apcs=interw
+ork --depend=.\objects\main.d -o.\objects\main.o -IC:\Keil_v5\ARM\Packs\Keil\TM
+
+
+
+ARM Macro Assembler    Page 2 
+
+
+4C_DFP\1.1.0\Device\Include\TM4C123 --predefine="__EVAL SETA 1" --predefine="__
+UVISION_VERSION SETA 543" --predefine="TM4C123GH6PM SETA 1" --list=.\listings\m
+ain.lst main.s
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+DATA 00000000
+
+Symbol: DATA
+   Definitions
+      At line 5 in file main.s
+   Uses
+      None
+Comment: DATA unused
+var1 00000000
+
+Symbol: var1
+   Definitions
+      At line 7 in file main.s
+   Uses
+      At line 41 in file main.s
+Comment: var1 used once
+2 symbols
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+.text 00000000
+
+Symbol: .text
+   Definitions
+      At line 9 in file main.s
+   Uses
+      None
+Comment: .text unused
+__main 0000000C
+
+Symbol: __main
+   Definitions
+      At line 16 in file main.s
+   Uses
+      At line 10 in file main.s
+Comment: __main used once
+const2 00000000
+
+Symbol: const2
+   Definitions
+      At line 12 in file main.s
+   Uses
+      At line 22 in file main.s
+Comment: const2 used once
+const3 00000004
+
+Symbol: const3
+   Definitions
+      At line 13 in file main.s
+   Uses
+      At line 26 in file main.s
+Comment: const3 used once
+const4 00000008
+
+Symbol: const4
+   Definitions
+      At line 14 in file main.s
+   Uses
+      At line 30 in file main.s
+Comment: const4 used once
+5 symbols
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Absolute symbols
+
+const1 000012CC
+
+Symbol: const1
+   Definitions
+      At line 2 in file main.s
+   Uses
+      At line 19 in file main.s
+Comment: const1 used once
+1 symbol
+343 symbols in table

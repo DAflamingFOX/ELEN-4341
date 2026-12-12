@@ -1,0 +1,13 @@
+Dependencies for Project 'Lab 10', Target 'Target_1': (DO NOT MODIFY !)
+CompilerVersion: 5060960::V5.06 update 7 (build 960)::.\ARMCC
+F (.\startup_TM4C123.s)(0x6AECF736)(--cpu Cortex-M4 --pd "__EVAL SETA 1" -g --apcs=interwork -IC:\Keil_v5\ARM\Packs\Keil\TM4C_DFP\1.1.0\Device\Include\TM4C123--pd "__UVISION_VERSION SETA 543" --pd "TM4C123GH6PM SETA 1"--list .\listings\startup_tm4c123.lst --xref -o .\objects\startup_tm4c123.o --depend .\objects\startup_tm4c123.d)
+F (.\main.c)(0x6AED024C)(--c99 --gnu -c --cpu Cortex-M4 -D__EVAL -g -O0 --apcs=interwork --split_sections-IC:\Keil_v5\ARM\Packs\Keil\TM4C_DFP\1.1.0\Device\Include\TM4C123-D__UVISION_VERSION="543" -DTM4C123GH6PM-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
+I (sysctl.h)(0x6AECF736)
+I (gpio_portf.h)(0x6AECF736)
+I (gpio.h)(0x6AECF7E5)
+I (systick.h)(0x6AECF8CF)
+F (.\gpio.h)(0x6AECF7E5)()
+F (.\gpio_portf.h)(0x6AECF736)()
+F (.\sysctl.h)(0x6AECF736)()
+F (.\systick.h)(0x6AECF8CF)()
+F (.\delay.s)(0x6AECFE61)(--cpu Cortex-M4 --pd "__EVAL SETA 1" -g --apcs=interwork -IC:\Keil_v5\ARM\Packs\Keil\TM4C_DFP\1.1.0\Device\Include\TM4C123--pd "__UVISION_VERSION SETA 543" --pd "TM4C123GH6PM SETA 1"--list .\listings\delay.lst --xref -o .\objects\delay.o --depend .\objects\delay.d)

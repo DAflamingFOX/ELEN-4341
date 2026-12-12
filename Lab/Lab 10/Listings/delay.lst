@@ -1,0 +1,78 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000 E000E010 
+                       NVIC_ST_CTRL_R
+                               EQU              0xE000E010
+    2 00000000         
+    3 00000000                 AREA             DelayRoutine, CODE, READONLY
+    4 00000000                 THUMB
+    5 00000000         
+    6 00000000                 EXPORT           wait
+    7 00000000         
+    8 00000000         wait
+    9 00000000 4A02            LDR              R2, =NVIC_ST_CTRL_R
+   10 00000002         wait_loop
+   11 00000002 6810            LDR              R0, [R2]
+   12 00000004 F410 3080       ANDS             R0, R0, #0x00010000
+   13 00000008 D0FB            BEQ              wait_loop
+   14 0000000A         
+   15 0000000A 4770            BX               LR
+   16 0000000C         
+   17 0000000C                 END
+              E000E010 
+Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M4 --apcs=interw
+ork --depend=.\objects\delay.d -o.\objects\delay.o -IC:\Keil_v5\ARM\Packs\Keil\
+TM4C_DFP\1.1.0\Device\Include\TM4C123 --predefine="__EVAL SETA 1" --predefine="
+__UVISION_VERSION SETA 543" --predefine="TM4C123GH6PM SETA 1" --list=.\listings
+\delay.lst delay.s
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+DelayRoutine 00000000
+
+Symbol: DelayRoutine
+   Definitions
+      At line 3 in file delay.s
+   Uses
+      None
+Comment: DelayRoutine unused
+wait 00000000
+
+Symbol: wait
+   Definitions
+      At line 8 in file delay.s
+   Uses
+      At line 6 in file delay.s
+Comment: wait used once
+wait_loop 00000002
+
+Symbol: wait_loop
+   Definitions
+      At line 10 in file delay.s
+   Uses
+      At line 13 in file delay.s
+Comment: wait_loop used once
+3 symbols
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Absolute symbols
+
+NVIC_ST_CTRL_R E000E010
+
+Symbol: NVIC_ST_CTRL_R
+   Definitions
+      At line 1 in file delay.s
+   Uses
+      At line 9 in file delay.s
+Comment: NVIC_ST_CTRL_R used once
+1 symbol
+339 symbols in table
